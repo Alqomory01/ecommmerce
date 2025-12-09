@@ -4,7 +4,7 @@ from django.db import models
 class User(AbstractUser):
     phone = models.CharField(max_length=20, blank=True)
     is_customer = models.BooleanField(default=True)
-    is_admin = models.BooleanField(default=False)  # or use Groups/Permissions
+    is_admin = models.BooleanField(default=False)  
 
 class Address(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -13,7 +13,7 @@ class Address(models.Model):
     line2 = models.CharField(max_length=200, blank=True)
     city = models.CharField(max_length=80)
     state = models.CharField(max_length=80)
-    country = models.CharField(max_length=2)  # ISO code
+    country = models.CharField(max_length=2) 
     postal_code = models.CharField(max_length=20, blank=True)
     phone = models.CharField(max_length=20)
     is_default = models.BooleanField(default=False)
